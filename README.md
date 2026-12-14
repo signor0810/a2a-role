@@ -10,7 +10,7 @@
 | `tools/` | 永久工具（腳本） | 經 review 晉升 |
 | `LESSONS.md`、`memory/` | 角色記憶 | 經 review 合併 |
 | `evals/` | 回歸案例（`cases/`）與量 coach 能力的 benchmark（`bench/`） | 你 |
-| `docs/` | 設計紀錄、指標定義、與 agy 的辯論原文 | 你 |
+| `docs/` | 設計紀錄（`DESIGN.md`）、指標定義（`METRICS.md`） | 你 |
 | `CHANGELOG.md` | 每次版本變更的紀錄 | 你 |
 
 改版流程（只有你會改角色包；coach 的提案放在 coach 自己的工作區）：修改 → `role.yaml` 的 `version` +1 → 寫 CHANGELOG → `git commit`。

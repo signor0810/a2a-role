@@ -1,2 +1,5 @@
 .DS_Store
 __pycache__/
+
+# Local README backups (not published)
+README_local.md
