@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v7 (2026-12-15)
+- 移除 `a2a as intern`／`a2a as --end` 的說明（引擎 2026-12-13 已移除 `as`）：intern 一律由 `a2a call intern` 啟動；`ROLE.md` 的「兩種啟動模式」改成「怎麼被啟動」。
+- `role.yaml`：`purpose` 與資產註解同步（資產不存在時 `a2a call` 在派工前就拒絕，exit 2）。
+- `README.md`：建立新角色改用 `a2a new-role` ＋ 引擎的 `create_role_guide.md`，不再手動複製與登記；Quick start 章節號改為 §5。
+- `ROLE.md`：拿掉寫死的 `D:/Project/a2a/roles/` 路徑。
+
 ## v6 (2026-12-07)
 - 刪除 `skills/a2a`：派工與驗收手冊改由引擎提供（`base/skills/a2a/`，A2A C 方案），所有可以派工的角色啟動時自動拿到。
 
