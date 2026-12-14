@@ -1,0 +1,4 @@
+.DS_Store
+__pycache__/
+# 角色資產：大型資料庫與工具，不進 git、不進快照（role.yaml assets）
+assets/

@@ -1,0 +1,25 @@
+{
+  "_comment": "MCP 設定範本：複製需要的 server 條目到 mcp.json 的 mcpServers 即可。{uv} / {python} / {mcp_root} 等佔位字會由 a2a.config.yaml 的 vars 自動填入。",
+  "mcpServers": {
+    "example-stdio-fastmcp": {
+      "type": "stdio",
+      "command": "{uv}",
+      "args": ["run", "--directory", "{mcp_root}/YourMCPServer", "fastmcp", "run", "server.py"],
+      "env": {
+        "UV_PYTHON": "{python}"
+      }
+    },
+    "example-stdio-node": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@example/mcp-server"],
+      "env": {}
+    },
+    "example-remote-http": {
+      "url": "https://example.com/mcp",
+      "headers": {
+        "Authorization": "Bearer REPLACE_WITH_ENV_OR_TOKEN"
+      }
+    }
+  }
+}

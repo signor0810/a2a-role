@@ -1,0 +1,70 @@
+name: intern
+version: 6
+purpose: >
+  基礎通用角色（Intern），亦作為建立任何專業角色的標準起點範本。
+  可作為最上層角色（`a2a as intern`）或 worker（`a2a call intern`）執行通用任務，並在專案隊伍內協調其他角色；專業化時複製本包並按需填入 skills、mcp 與 assets。
+
+# ------------------------------------------------------------------
+# 1. 角色間溝通權限（v3：由專案 a2a_team.yaml 控管；intern 省略兩者代表隊伍內皆可叫、任何上層皆可呼叫）
+# ------------------------------------------------------------------
+# 如要限制下游可呼叫角色，取消註解 can_call（[] = 單向 worker）：
+# can_call: []
+# 如要限制能呼叫本角色的上層角色，取消註解 callable_by（無角色最上層一律放行）：
+# callable_by: []
+
+# ------------------------------------------------------------------
+# 2. 工作區
+# ------------------------------------------------------------------
+# 獨立的暫存工作區（未設時改用 a2a.config.yaml 的 workspace_fallback/<role>_temp）
+workspace: D:/scratch/intern_temp
+
+# ------------------------------------------------------------------
+# 3. MCP 設定（預設指向空的 mcp.json；需啟用時改寫 mcp.json 即可，範本見 mcp.json.example）
+# ------------------------------------------------------------------
+mcp:
+  config: mcp.json                # 標準 {"mcpServers": {...}}；{uv} {python} {mcp_root} 由 a2a.config.yaml vars 填入
+
+# ------------------------------------------------------------------
+# 4. 角色資產（大型資料庫 / 獨立工具 / 模型檔，放本包 assets/，不進 git、不進快照）
+# ------------------------------------------------------------------
+# 注意：a2a 會檢查所有已宣告 assets 的路徑是否存在。找不到時：a2a call → run 狀態 launch_failed；a2a as → 直接拒絕（exit 2）。
+# 因此預設保留空物件 {}；需要掛載資產時取消下方註解並確認檔案存在：
+assets: {}
+# assets:
+#   my_db:
+#     path: assets/data.sqlite    # 相對本角色包根目錄，或使用 {var_name} 引用 a2a.config.yaml vars
+#     write: false                # false = 執行中唯讀（asset_check 監控異動）；true = 允許透過工具寫入
+#     desc: "說明資料庫內容與規定存取方式（例如：只透過 assets/bin/db_tool.py 讀寫）"
+#   my_tool:
+#     path: assets/bin
+#     write: false
+#     desc: "工具腳本目錄與 --help 用法"
+
+# ------------------------------------------------------------------
+# 5. 角色參數（v3.1：角色自帶預設值；啟動時連同來源列進 BOOT.md）
+# ------------------------------------------------------------------
+# 優先順序：a2a call --var NAME=VALUE > a2a.config.yaml 的 role_vars.<role> > 這裡的預設值
+# 範例：vars: {output_dir: D:/a2a_share/intern, style: brief}
+vars: {}
+
+# ------------------------------------------------------------------
+# 6. 執行期 Agent 與模型設定
+# ------------------------------------------------------------------
+runtime:
+  default: {agent: claude, model: sonnet}   # model 名稱要和該 CLI 的清單一字不差；改完跑 a2a doctor --role intern
+  fallbacks:                      # 只在 a2a retry --fallback 時依序嘗試
+    - {agent: agy, model: null}
+    - {agent: cursor, model: null}
+  allowed_agents: [claude, agy, cursor, opencode]
+  permission_mode: auto           # auto = 工作區內預設核准；ask = 在 pane 裡逐一確認
+
+# ------------------------------------------------------------------
+# 7. 角色記憶與執行上限
+# ------------------------------------------------------------------
+memory:
+  read: [LESSONS.md, memory/]
+  write_during_run: false         # 執行中唯讀；改進提案寫入 <run>/retro.md
+
+limits:
+  max_feedback_rounds: 3
+  idle_alert_min: 15
