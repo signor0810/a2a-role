@@ -1,0 +1,24 @@
+name: coach
+version: 2                      # 草稿：尚未登記到 registry.yaml，不能被呼叫
+status: draft
+purpose: >
+  讀某個角色的工作區 trace，找出反覆卡住、繞路的地方，每輪交 0–3 個有證據的改進提案和一頁報告
+  （可以交 NO_ACTION）；替每個角色維護固定考題，用「過幾題」說明進步。自己不改任何角色包。
+can_call: [runner]              # 目標角色 evals ≥ 5 個時，用來重跑新舊版本比較
+workspace: D:/scratch/coach_temp
+vars:
+  state_dir: D:/scratch/coach_temp/state   # 每個角色的考題、上一輪狀態、被退回的提案
+runtime:
+  default: {agent: claude, model: opus}
+  fallbacks: []
+  allowed_agents: [claude]
+  permission_mode: auto
+read_scope:                     # coach 額外可讀（唯讀）的範圍：所有角色的工作區與角色包
+  - "{all_role_workspaces}"
+  - "{all_role_packages}"
+memory: {read: [LESSONS.md, memory/], write_during_run: false}
+limits: {max_feedback_rounds: 3, idle_alert_min: 30}
+# verify（V5 B3 上線後啟用）：
+# verify:
+#   - python tools/verify_evidence.py --proposals {work}/proposals --inventory {work}/s0/inventory.json --audit {work}/audit/audit.json
+#   - python tools/score_probes.py --probes {state_dir}/{target}/probes.yaml --ws {target_ws}
